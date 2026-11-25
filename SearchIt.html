@@ -21,7 +21,7 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', sans-serif; 
       background: var(--parchment);
       color: var(--ink);
       min-height: 100vh;
@@ -29,18 +29,17 @@
       flex-direction: column;
       align-items: center;
     }
-
     header {
       width: 100%;
       background: var(--ink);
-      padding: 28px 24px 24px;
+      padding: 28px 24px 24px;  
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
     header::before {
-      content: '';
+      content: '';        
       position: absolute;
       inset: 0;
       background: radial-gradient(ellipse 80% 60% at 50% 0%, #1e3a5f 0%, transparent 70%);
@@ -49,7 +48,8 @@
 
     .logo {
       font-family: 'Playfair Display', serif;
-      font-size: 2.6rem;
+      font-size: 2.6rem;     
+    
       font-weight: 700;
       color: white;
       position: relative;
@@ -60,7 +60,7 @@
     .tagline {
       font-family: 'Lora', serif;
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 0.95rem;      
       color: var(--gold-light);
       margin-top: 6px;
       position: relative;
@@ -314,7 +314,7 @@
     }
 
     .wiki-link {
-      display: inline-flex;
+      display: inline-flex;      
       align-items: center;
       gap: 6px;
       font-size: 0.85rem;
@@ -436,13 +436,14 @@
     document.getElementById('loadingText').textContent = `Exploring "${query}"…`;
 
     try {
+      //insertedapiforwiki
       // Find best matching article
       const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=1&format=json&origin=*`;
-      const searchRes = await fetch(searchUrl);
+      const searchRes = await fetch(searchUrl)
       const searchData = await searchRes.json();
       const hits = searchData.query.search;
 
-      if (!hits || hits.length === 0) {
+      if (!hits || hits.length === 0) { //slicing
         showState('error');
         document.getElementById('errorTitle').textContent = `No results for "${query}"`;
         document.getElementById('errorMsg').textContent = 'Try a different spelling or a broader term.';
